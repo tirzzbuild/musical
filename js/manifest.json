@@ -1,0 +1,17 @@
+{
+  "name": "LITA X MUSIC",
+  "short_name": "LITA MUSIC",
+  "description": "LITA X MUSIC — music platform by DEZAN.",
+  "start_url": "/music/?source=pwa",
+  "scope": "/music/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "/music/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/music/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/music/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

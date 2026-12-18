@@ -1,0 +1,151 @@
+/* MALZ MUSIFY V5.0 — album & search UI upgrade (scoped, additive only) */
+.mv5-green{color:#1ed760}
+@keyframes mv5rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes mv5shimmer{to{background-position:-200% 0}}
+.mv5-skel{height:53px;border-radius:6px;margin:6px 0;background:linear-gradient(100deg,#1a1a1a 40%,#282828 50%,#1a1a1a 60%);background-size:200% 100%;animation:mv5shimmer 1.2s infinite}
+.mv5-skel-card{aspect-ratio:1;border-radius:12px;background:linear-gradient(100deg,#1a1a1a 40%,#282828 50%,#1a1a1a 60%);background-size:200% 100%;animation:mv5shimmer 1.2s infinite}
+.mv5-retry{margin-top:10px;padding:10px 20px;border-radius:999px;background:#fff;color:#050505;font-weight:800;font-size:12px;border:none;cursor:pointer}
+.mv5-sr-submit{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- ALBUM ---------- */
+.mv5-album{background:#111;color:#fff;min-height:100%}
+.mv5-hero{position:relative;overflow:hidden;padding:14px 15px 22px}
+.mv5-hero::before{content:"";position:absolute;inset:-48px;background-image:var(--mv5-cover,none);background-size:cover;background-position:center;filter:blur(48px) saturate(1.4) brightness(.75);transform:scale(1.35)}
+.mv5-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,6,.16) 0%,rgba(17,17,17,.58) 55%,#111 100%)}
+.mv5-hero>*{position:relative;z-index:1}
+.mv5-topbar{display:flex;justify-content:space-between;align-items:center}
+.mv5-round{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.10);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.mv5-round svg{width:20px;height:20px}
+.mv5-round:focus-visible,.mv5-save:focus-visible,.mv5-iconbtn:focus-visible,.mv5-playfab:focus-visible,.mv5-kebab:focus-visible,.mv5-cat:focus-visible{outline:2px solid #1ed760;outline-offset:2px}
+.mv5-head{margin-top:16px}
+.mv5-cover{display:block;width:min(55vw,275px);aspect-ratio:1;object-fit:cover;margin:4px auto 18px;border-radius:6px;box-shadow:0 16px 34px rgba(0,0,0,.55);background:#222}
+.mv5-meta h1{font-size:clamp(26px,8vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:0;color:#fff}
+.mv5-meta p{font-size:14px;color:#a7a7a7;margin:10px 0 0}
+.mv5-actions{display:flex;align-items:center;gap:10px;padding:8px 15px 12px}
+.mv5-save{width:40px;height:40px;background:none;border:0;color:#eee;cursor:pointer;display:grid;place-items:center;padding:0}
+.mv5-save svg{width:30px;height:30px}
+.mv5-save[aria-pressed="true"]{color:#1ed760}
+.mv5-spacer{flex:1}
+.mv5-iconbtn{width:42px;height:42px;background:none;border:0;color:#eee;cursor:pointer;display:grid;place-items:center;padding:0}
+.mv5-iconbtn svg{width:24px;height:24px}
+.mv5-iconbtn[aria-pressed="true"]{color:#1ed760}
+.mv5-playfab{width:56px;height:56px;border-radius:50%;background:#1ed760;border:0;color:#000;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .15s ease}
+.mv5-playfab svg{width:26px;height:26px}
+.mv5-playfab:hover{transform:scale(1.05)}
+.mv5-playfab:active{transform:scale(.96)}
+.mv5-tracks{padding:2px 12px calc(var(--mv5-bottom-pad,120px) + 24px)}
+.mv5-track{display:grid;grid-template-columns:25px minmax(0,1fr) 36px;align-items:center;gap:10px;min-height:53px;border-radius:6px;padding:5px 6px;animation:mv5rise .35s ease both;animation-delay:calc(min(var(--i,0),14)*40ms)}
+.mv5-track:hover,.mv5-track:focus-within{background:rgba(255,255,255,.06)}
+.mv5-track-num{color:#a7a7a7;font-size:13px;text-align:center}
+.mv5-track-main{min-width:0;text-align:left;background:none;border:0;color:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:1px;font:inherit}
+.mv5-track-name{font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.mv5-track-sub{color:#a7a7a7;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv5-track.active .mv5-track-name,.mv5-track.active .mv5-track-num{color:#1ed760}
+.mv5-kebab{width:36px;height:36px;background:none;border:0;color:#a7a7a7;cursor:pointer;display:grid;place-items:center;padding:0}
+.mv5-kebab svg{width:20px;height:20px}
+.mv5-empty{text-align:center;color:rgba(255,255,255,.55);padding:34px 20px;font-size:14px}
+
+/* ---------- SEARCH ---------- */
+.mv5-search-head{padding:90px 20px 4px}
+.mv5-search-title{font-size:25px;font-weight:800;letter-spacing:-.7px;color:var(--text,#fff);margin:0 0 14px}
+.mv5-searchbar{display:flex;align-items:center;gap:11px;background:#fff;color:#111;border-radius:5px;padding:0 12px;height:50px;box-sizing:border-box}
+/* production #search-form/#search-input rules use !important (malz-glass.css),
+   so these three declarations must compete at !important level to win. */
+#view-search .mv5-searchbar{border-radius:5px;overflow:hidden;width:100%}
+#view-search .mv5-searchbar input{border-radius:0!important;padding:0!important;background:transparent!important;border:0!important;font-size:16px!important}
+/* production #search-form pill wrapper must not enclose the V5 bar */
+#view-search .mv5-search-head form{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;display:block!important}
+.mv5-searchbar svg{width:20px;height:20px;flex:none;color:#111}
+.mv5-searchbar input{width:100%;border:0;outline:none;background:none;color:#111;font-size:15px;font-family:inherit}
+.mv5-searchbar input::placeholder{color:#595959}
+.mv5-searchbar:focus-within{outline:2px solid #1ed760;outline-offset:1px}
+.mv5-browse-title{font-size:17px;font-weight:750;color:var(--text,#fff);margin:22px 0 12px}
+.mv5-cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mv5-cat{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.85;border-radius:10px;background:var(--tile,#333);text-align:left;padding:12px;display:flex;align-items:flex-start;justify-content:flex-start;border:0;cursor:pointer;color:#fff;font-family:inherit;animation:mv5rise .3s ease both;animation-delay:calc(min(var(--i,0),11)*35ms)}
+.mv5-cat strong{max-width:82%;font-size:15px;line-height:1.2;font-weight:700;letter-spacing:-.35px;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.35);overflow-wrap:anywhere}
+@media (max-width:759px){
+  #view-search .mv5-cat-grid{padding:0 16px}
+  #view-search .search-grid{padding-left:16px;padding-right:16px}
+}
+.mv5-cat:hover{filter:brightness(1.12)}
+.mv5-tile-art{position:absolute;width:64px;height:64px;bottom:-3px;right:-7px;background:rgba(255,255,255,.18);transform:rotate(24deg);border-radius:4px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.mv5-tile-art svg{width:34px;height:34px;transform:rotate(-14deg);color:#fff;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+
+/* ---------- MINI PLAYER tint dari cover semasa (terkandung dalam bar sahaja) ---------- */
+#mini-player{isolation:isolate;overflow:hidden}
+#mini-player::before{content:"";position:absolute;inset:0;background-image:var(--mv5-mini-cover,none);background-size:cover;background-position:center;filter:blur(14px) brightness(.55) saturate(1.1);opacity:.5;z-index:0;pointer-events:none}
+#mini-player>*{position:relative;z-index:1}
+#mini-title,#mini-artist{min-width:0}
+/* marquee with a clear hold at the start so the title never looks cut mid-word */
+#mini-player .mini-marquee-in{display:inline-block;white-space:nowrap;animation:mv5miniMarquee 11s ease-in-out infinite}
+@keyframes mv5miniMarquee{0%,22%{transform:translateX(0)}52%,74%{transform:translateX(-50%)}98%,100%{transform:translateX(0)}}
+/* empty volume wrapper is flex:1 and squeezes the title on mobile — hide it ≤640px (v5.css already hides the controls) */
+@media (max-width:640px){#mini-player>div>div:last-child{display:none!important}}
+
+/* ---------- GLASS BUBBLE NAV: neutral opacity, page colors cannot dominate ---------- */
+#v5-nav{background:linear-gradient(180deg,rgba(32,32,38,.88),rgba(18,18,22,.90));border-color:rgba(255,255,255,.20);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15)}
+html[data-theme="light"] #v5-nav{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(242,242,245,.90));border-color:rgba(0,0,0,.12)}
+/* home-premium4.css re-imposes a translucent saturate(180%) pill with !important at ≤767px;
+   this scoped pair (same !important tier, higher specificity, later sheet) restores neutral glass. */
+.musify-home-shell #v5-nav{background:linear-gradient(180deg,rgba(30,30,34,.90),rgba(18,18,22,.92))!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(20px) saturate(1.05)!important;-webkit-backdrop-filter:blur(20px) saturate(1.05)!important}
+html[data-theme="light"] .musify-home-shell #v5-nav{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(240,240,243,.92))!important;border-color:rgba(0,0,0,.12)!important}
+/* full player is always dark (fp-anim.css #050608) but title inline uses var(--text): force readable ink */
+#full-player #fp-title{color:#fff!important}
+#full-player #fp-artist{color:rgba(255,255,255,.68)!important}
+/* monochrome.css !important --mono-ink hides home headings in light theme */
+.musify-home-shell #view-home .spotify-row-head h2,.musify-home-shell #view-home .hc-head h2{color:var(--hp-text)!important}
+#v5-nav .lg-bubble{background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.10));border-color:rgba(255,255,255,.45)}
+html[data-theme="light"] #v5-nav .lg-bubble{background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(228,228,233,.55));border-color:rgba(0,0,0,.14)}
+
+/* ---------- TRENDING real covers ---------- */
+.mv5-trend-title{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text,#fff);opacity:.55;margin-bottom:12px}
+@media (max-width:759px){
+  #view-search .mv5-browse-title{padding-left:16px}
+  #view-search .mv5-trend-title{padding-left:16px}
+}
+.mv5-trend-img{position:relative;background:linear-gradient(135deg,#2b2b2b,#141414)}
+.mv5-trend-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.mv5-trend-img img.mv5-loaded{opacity:1}
+.mv5-trend-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55)}
+.mv5-trend-fallback svg{width:42px;height:42px}
+
+/* ---------- bottom safe padding (diukur JS: --mv5-bottom-pad) ---------- */
+#view-search #search-results{padding-bottom:var(--mv5-search-bottom-pad,24px)!important}
+
+/* ---------- DESKTOP shell offset (sidebar produksi --dsb-w) ---------- */
+@media (min-width:1024px){
+  #album-modal{left:var(--dsb-w,248px)!important}
+  .mv5-hero{padding-top:78px}
+}
+@media (min-width:1600px){
+  body.dsb-right-open #album-modal{right:var(--dsb-rw,360px)!important}
+}
+
+/* ---------- TABLET / DESKTOP ≥760px (ikut reference) ---------- */
+@media (min-width:760px){
+  .mv5-hero{padding:22px 28px 26px}
+  .mv5-head{display:flex;gap:26px;align-items:flex-end;margin-top:22px}
+  .mv5-cover{width:230px;margin:0;flex:none}
+  .mv5-meta h1{font-size:clamp(38px,6vw,72px);letter-spacing:-1.5px;line-height:1.05}
+  .mv5-meta p{font-size:15px}
+  .mv5-actions{padding:10px 28px}
+  .mv5-tracks{padding:2px 28px calc(var(--mv5-bottom-pad,120px) + 24px)}
+  .mv5-track{min-height:58px}
+  .mv5-searchbar{max-width:440px;height:44px}
+  #view-search .mv5-searchbar input{font-size:15px!important}
+  .mv5-cat-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+  .mv5-cat{min-height:120px;aspect-ratio:1.55}
+  .mv5-cat strong{font-size:19px}
+  .mv5-tile-art{width:88px;height:88px}
+  .mv5-tile-art svg{width:44px;height:44px}
+}
+@media (max-width:340px){
+  .mv5-tile-art{width:52px;height:52px}
+  .mv5-cat strong{font-size:13px}
+  .mv5-track-name{font-size:14px}
+  .mv5-cover{width:min(62vw,275px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .mv5-cat,.mv5-track,.mv5-skel,.mv5-skel-card{animation:none!important}
+  .mv5-playfab{transition:none}
+}

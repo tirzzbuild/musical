@@ -1,0 +1,115 @@
+@media (max-width: 767px) {
+  .musify-home-shell #cookieConsent {
+    bottom: calc(var(--hp-nav-space, 80px) + var(--hp-player-space, 0px) + env(safe-area-inset-bottom, 0px) + 4px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: 440px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    max-height: 48dvh;
+    overflow-y: auto;
+  }
+  .musify-home-shell #cookieConsent .cookie-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .musify-home-shell #cookieConsent .cookie-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+  .musify-home-shell #apkPromo .apk-promo-card {
+    box-sizing: border-box;
+    min-width: 0;
+    max-height: calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .musify-home-shell #apkPromo .apk-promo-head {
+    padding-right: 30px;
+    gap: 10px;
+  }
+  .musify-home-shell #apkPromo .apk-promo-badge {
+    display: table;
+    margin: 4px 0;
+    color: #202124;
+    background: #ebedef;
+    font-size: 10px;
+  }
+  .musify-home-shell #apkPromo .apk-promo-x {
+    width: 44px;
+    height: 44px;
+    top: 6px;
+    right: 6px;
+  }
+  .musify-home-shell #apkPromo .apk-promo-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .musify-home-shell #apkPromo .apk-promo-actions > * {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .musify-home-shell #view-home .spotify-chips {
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #666 transparent;
+    padding-bottom: 6px;
+  }
+  .musify-home-shell #view-home .spotify-chip {
+    scroll-snap-align: start;
+  }
+  body[data-chat-mode] .chat-top > a,
+  body[data-chat-mode] #malz-login-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body[data-chat-mode] .chat-side {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  body[data-chat-mode] .chat-picker {
+    box-sizing: border-box;
+    min-width: 0;
+    max-height: min(84dvh, calc(var(--chat-vh, 100dvh) - 12px));
+    overscroll-behavior-y: contain;
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+  body[data-chat-mode] .chat-search input {
+    min-width: 0;
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .musify-home-shell:has(#apkPromo.show) #cookieConsent {
+    visibility: hidden;
+  }
+  .musify-home-shell #view-home .spotify-hero {
+    padding: 20px 16px 14px !important;
+    margin-bottom: 16px !important;
+  }
+  .musify-home-shell #view-home .home-quick {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .musify-home-shell #view-home .home-quick > * {
+    flex: 1 1 auto;
+  }
+  body[data-chat-mode=private] #chat-side:has(a[href*="login=1"]) > div {
+    padding: 16px !important;
+    border: 1px solid var(--chat-line);
+    border-radius: 16px;
+    background: var(--chat-surface);
+  }
+  body[data-chat-mode=private] #chat-side:has(a[href*="login=1"]) p {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+  body[data-chat-mode=private] #chat-side a[href*="login=1"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
